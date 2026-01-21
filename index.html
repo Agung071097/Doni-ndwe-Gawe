@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Romadoni & Maratus</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Work Sans', sans-serif; background-color: #fdfaf5; color: #444; scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('Dewi 1.jpeg') center/cover no-repeat;
+            display: flex; justify-content: center; align-items: center; 
+            z-index: 9999; text-align: center; color: white; transition: 1s ease-in-out;
+        }
+        #btn-buka { margin-top: 20px; padding: 15px 35px; background: #d4a373; color: white; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+
+        #main-content { display: none; }
+
+        /* Music Control */
+        .music-control {
+            position: fixed; bottom: 100px; right: 20px; z-index: 1000;
+            background: #d4a373; color: white; width: 50px; height: 50px;
+            border-radius: 50%; display: none; justify-content: center; align-items: center;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .rotate { animation: spin 4s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Sections Styling */
+        section { padding: 100px 20px; text-align: center; width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        h1 { font-family: 'Sacramento', cursive; font-size: 3.5rem; color: #d4a373; margin: 10px 0; }
+        h2 { font-family: 'Sacramento', cursive; font-size: 2.8rem; color: #d4a373; margin-bottom: 30px; }
+
+        .hero { background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('Dewi 2.jpeg') center/cover no-repeat; color: white; }
+        
+        /* Doa Section */
+        .doa-section { background: white; padding: 80px 25px; }
+        .ayat { font-style: italic; color: #666; max-width: 600px; margin: 20px auto; line-height: 1.8; }
+
+        /* Gallery Section */
+        .gallery-section { background: #f5ebe0; }
+        .swiper { width: 100%; max-width: 320px; }
+        .swiper-slide img { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 8px solid white; }
+
+        /* Maps Section */
+        .maps-section { background: white; }
+        .map-wrapper { width: 100%; max-width: 600px; border: 5px solid white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* RSVP Section */
+        .rsvp-section { background: #fdfaf5; padding-bottom: 150px; }
+        #rsvp-form { width: 100%; max-width: 400px; text-align: left; background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        #rsvp-form input, #rsvp-form select, #rsvp-form textarea { width: 100%; padding: 12px; margin: 10px 0 20px 0; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; }
+        #rsvp-form button { width: 100%; padding: 15px; background: #d4a373; color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+
+        /* Navigation Bawah (5 Tombol) */
+        .bottom-nav {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 95%; max-width: 500px; background: rgba(255,255,255,0.9);
+            display: flex; justify-content: space-around; padding: 12px 5px; border-radius: 50px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15); z-index: 998; backdrop-filter: blur(10px);
+        }
+        .nav-item { text-decoration: none; color: #888; font-size: 0.65rem; text-align: center; flex: 1; transition: 0.3s; }
+        .nav-item i { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+        .nav-item:hover, .nav-item.active { color: #d4a373; }
+    </style>
+</head>
+<body>
+
+    <audio id="musikUndangan" loop><source src="audio.mp4" type="audio/mpeg"></audio>
+
+    <div id="music-btn" class="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-compact-disc rotate"></i>
+    </div>
+
+    <div id="welcome-screen">
+        <div>
+            <h4 style="letter-spacing: 3px;">UNDANGAN PERNIKAHAN</h4>
+            <h1>Romadoni & Maratus</h1>
+            <p>Yth: <strong id="nama-tamu">Tamu Undangan</strong></p>
+            <button id="btn-buka" onclick="bukaUndangan()">BUKA UNDANGAN</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <section id="home" class="hero">
+            <h4>THE WEDDING OF</h4>
+            <h1>Romadoni & Maratus</h1>
+            <p>31 Desember 2026</p>
+        </section>
+
+        <section id="doa" class="doa-section">
+            <h2>Doa & Sambutan</h2>
+            <p class="ayat">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya." <br><strong>(QS. Ar-Rum: 21)</strong></p>
+            <p>Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <p style="margin-top: 20px; max-width: 500px;">Ungkapan syukur kami panjatkan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu di hari pernikahan kami.</p>
+        </section>
+
+        <section id="momen" class="gallery-section">
+            <h2>Momen Bahagia</h2>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="Dewi 1.jpeg" alt="Foto 1"></div>
+                    <div class="swiper-slide"><img src="Dewi 2.jpeg" alt="Foto 2"></div>
+                    <div class="swiper-slide"><img src="Dewi 3.jpeg" alt="Foto 3"></div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #888;">Geser untuk melihat foto</p>
+        </section>
+
+        <section id="lokasi" class="maps-section">
+            <h2>Lokasi Acara</h2>
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31579.013238745967!2d113.63428340698705!3d-8.364558367034803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd69c176a57791d%3A0x7c379db77017c5e8!2sSidodadi%2C%20Tempurejo%2C%20Jember%20Regency%2C%20East%20Java!5e0!3m2!1sen!2sid!4v1768987249207!5m2!1sen!2sid" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <section id="rsvp" class="rsvp-section">
+            <h2>Konfirmasi Kehadiran</h2>
+            <form id="rsvp-form">
+                <label>Nama Lengkap</label>
+                <input type="text" id="wa-nama" placeholder="Tulis nama Anda" required>
+                
+                <label>Status Kehadiran</label>
+                <select id="wa-hadir">
+                    <option value="Hadir">Saya Akan Hadir</option>
+                    <option value="Tidak Hadir">Berhalangan Hadir</option>
+                </select>
+
+                <label>Doa & Ucapan</label>
+                <textarea id="wa-pesan" rows="4" placeholder="Tulis ucapan selamat..."></textarea>
+                
+                <button type="button" onclick="kirimKeWA()">KIRIM KONFIRMASI</button>
+            </form>
+        </section>
+
+        <nav class="bottom-nav">
+            <a href="#home" class="nav-item"><i class="fas fa-home"></i>Home</a>
+            <a href="#doa" class="nav-item"><i class="fas fa-heart"></i>Doa</a>
+            <a href="#momen" class="nav-item"><i class="fas fa-images"></i>Momen</a>
+            <a href="#lokasi" class="nav-item"><i class="fas fa-map-marker-alt"></i>Lokasi</a>
+            <a href="#rsvp" class="nav-item"><i class="fas fa-edit"></i>RSVP</a>
+        </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        const lagu = document.getElementById('musikUndangan');
+        let statusMusik = true;
+
+        function bukaUndangan() {
+            lagu.play().catch(() => {});
+            document.getElementById('music-btn').style.display = 'flex';
+            document.getElementById('welcome-screen').style.transform = "translateY(-100%)";
+            document.getElementById('main-content').style.display = "block";
+
+            // Jalankan slide foto
+            new Swiper(".mySwiper", {
+                effect: "cards",
+                grabCursor: true,
+                autoplay: { delay: 2500 }
+            });
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            if(statusMusik) {
+                lagu.pause();
+                icon.classList.remove('rotate');
+            } else {
+                lagu.play();
+                icon.classList.add('rotate');
+            }
+            statusMusik = !statusMusik;
+        }
+
+        function kirimKeWA() {
+            const nama = document.getElementById('wa-nama').value;
+            const hadir = document.getElementById('wa-hadir').value;
+            const pesan = document.getElementById('wa-pesan').value;
+            const noWA = "628123456789"; // GANTI NOMOR WA DISINI
+
+            if(!nama) { alert("Isi nama dulu ya!"); return; }
+
+            const link = `https://wa.me/${noWA}?text=Halo Romadoni %26 Maratus, saya *${nama}* ingin mengonfirmasi *${hadir}*.%0A%0APesan: ${pesan}`;
+            window.open(link);
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        if(params.get('to')) document.getElementById('nama-tamu').innerText = params.get('to');
+    </script>
+</body>
+</html>

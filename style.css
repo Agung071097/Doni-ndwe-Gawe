@@ -1,0 +1,52 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Work Sans', sans-serif; background-color: #fdfaf5; color: #444; overflow-x: hidden; }
+
+/* Welcome Screen */
+#welcome-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Dewi 1.jpeg') center/cover no-repeat;
+    display: flex; justify-content: center; align-items: center; z-index: 10000; text-align: center; color: white;
+}
+
+#btn-buka {
+    margin-top: 20px; padding: 12px 30px; background: #d4a373; color: white; border: none;
+    border-radius: 30px; cursor: pointer; font-size: 1rem; transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('Dewi 2.jpeg') center/cover no-repeat;
+    display: flex; justify-content: center; align-items: center; text-align: center; color: white;
+}
+h1 { font-family: 'Sacramento', cursive; font-size: 4rem; color: #d4a373; margin: 10px 0; }
+
+/* Countdown */
+.countdown-section { padding: 80px 20px; text-align: center; }
+.countdown { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+.box { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); min-width: 70px; }
+.box span { font-size: 1.8rem; font-weight: bold; color: #d4a373; display: block; }
+
+/* Swiper Gallery */
+.gallery { padding: 60px 0; background: #f5ebe0; text-align: center; }
+.swiper { width: 100%; padding: 50px 0; }
+.swiper-slide { width: 280px; height: 380px; filter: blur(2px); transition: 0.5s; }
+.swiper-slide-active { filter: blur(0); }
+.swiper-slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; border: 8px solid white; }
+
+/* Maps & RSVP */
+.maps-section, .rsvp { padding: 80px 20px; text-align: center; }
+.map-container { max-width: 800px; margin: auto; }
+#rsvp-form { max-width: 400px; margin: auto; display: flex; flex-direction: column; gap: 15px; text-align: left; }
+#rsvp-form input, #rsvp-form select, #rsvp-form textarea { padding: 12px; border-radius: 8px; border: 1px solid #ddd; width: 100%; }
+#rsvp-form button { padding: 15px; background: #d4a373; color: white; border: none; border-radius: 8px; cursor: pointer; }
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 90%; max-width: 400px; background: rgba(255, 255, 255, 0.9);
+    display: flex; justify-content: space-around; padding: 10px; border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 999; backdrop-filter: blur(10px);
+}
+.nav-item { text-decoration: none; color: #888; display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; }
+.nav-item.active { color: #d4a373; font-weight: bold; }
+.nav-item i { font-size: 1.2rem; margin-bottom: 2px; }
